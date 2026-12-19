@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="app__header">
+      <div class="app__title">
+        <span class="app__mark"><i class="ri-checkbox-multiple-line"></i></span>
+        <div>
+          <h1>Tasks</h1>
+          <p class="app__sub" id="today"></p>
+        </div>
+      </div>
+      <div class="app__count" id="count" aria-live="polite">0 tasks left</div>
+    </header>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <i class="ri-add-line composer__icon"></i>
+      <input
+        type="text"
+        id="task-input"
+        class="composer__input"
+        placeholder="What needs to be done?"
+        maxlength="160"
+        aria-label="New task">
+      <button class="btn btn--primary" type="submit">
+        <i class="ri-add-line"></i><span>Add</span>
+      </button>
+    </form>
+    <p class="composer__error" id="error" role="alert" hidden></p>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button class="filter is-active" type="button" role="tab" data-filter="all" aria-selected="true">All</button>
+        <button class="filter" type="button" role="tab" data-filter="active" aria-selected="false">Active</button>
+        <button class="filter" type="button" role="tab" data-filter="completed" aria-selected="false">Completed</button>
+      </div>
+      <button class="btn btn--ghost" id="clear-completed" type="button" hidden>
+        <i class="ri-broom-line"></i><span>Clear completed</span>
+      </button>
+    </div>
+
+    <ul class="list" id="list" aria-label="Task list"></ul>
+
+    <div class="empty" id="empty">
+      <i class="ri-file-list-3-line"></i>
+      <p class="empty__title" id="empty-title">No tasks yet</p>
+      <p class="empty__text" id="empty-text">Add your first task above to get started.</p>
+    </div>
+
+    <footer class="app__footer">
+      Your tasks stay in this browser.
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
